@@ -18,6 +18,8 @@ export interface InspirationTemplate {
   instagramUrl?: string;
   /** Extracted shortcode for iframe embed (e.g. DhDmx2xoWFl) */
   embedShortcode?: string;
+  /** Whether the Instagram embed is a post ('p') or reel ('reel') */
+  embedType?: 'p' | 'reel';
   /** Cropped local preview image (from /images/...) */
   imageUrl?: string;
   /** Optional subtle tag showing visual style */

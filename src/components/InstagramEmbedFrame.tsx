@@ -3,6 +3,7 @@ import { ExternalLink, Instagram } from 'lucide-react';
 
 interface InstagramEmbedFrameProps {
   shortcode: string;
+  embedType?: 'p' | 'reel';
   creatorHandle: string;
   title: string;
 }
@@ -13,12 +14,13 @@ interface InstagramEmbedFrameProps {
  */
 export function InstagramEmbedFrame({
   shortcode,
+  embedType = 'p',
   creatorHandle,
   title,
 }: InstagramEmbedFrameProps) {
   const [loaded, setLoaded] = useState(false);
-  const permalink = `https://www.instagram.com/p/${shortcode}/`;
-  const embedSrc = `https://www.instagram.com/p/${shortcode}/embed/captioned/`;
+  const permalink = `https://www.instagram.com/${embedType}/${shortcode}/`;
+  const embedSrc = `https://www.instagram.com/${embedType}/${shortcode}/embed/captioned/`;
 
   return (
     <div className="ig-iframe-wrap">

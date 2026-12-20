@@ -59,6 +59,7 @@ export function ImagePreviewModal({
           {template.embedShortcode ? (
             <InstagramEmbedFrame
               shortcode={template.embedShortcode}
+              embedType={template.embedType}
               creatorHandle={template.creatorHandle}
               title={template.title}
             />

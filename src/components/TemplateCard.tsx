@@ -68,6 +68,7 @@ export function TemplateCard({
         {hasLiveEmbed ? (
           <InstagramEmbedFrame
             shortcode={template.embedShortcode!}
+            embedType={template.embedType}
             creatorHandle={template.creatorHandle}
             title={template.title}
           />

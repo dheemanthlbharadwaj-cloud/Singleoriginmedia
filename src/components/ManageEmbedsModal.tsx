@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Download, Instagram, Plus, RotateCcw, Trash2, X } from 'lucide-react';
 import { InspirationTemplate, Pillar, PostFormat, TemplateSource } from '../types';
 import { PILLARS, PILLAR_MAP } from '../data/questions';
-import { extractInstagramShortcode } from '../data/templates';
+import { extractInstagramEmbed } from '../data/templates';
 
 interface ManageEmbedsModalProps {
   open: boolean;
@@ -36,12 +36,12 @@ export function ManageEmbedsModal({
   if (!open) return null;
 
   const handleAdd = () => {
-    const shortcode = extractInstagramShortcode(embedInput);
+    const parsed = extractInstagramEmbed(embedInput);
     if (!title.trim()) {
       onNotify('Please add a short title for the template.');
       return;
     }
-    if (!shortcode) {
+    if (!parsed) {
       onNotify('Paste a valid Instagram post/reel link or embed code.');
       return;
     }
@@ -50,14 +50,15 @@ export function ManageEmbedsModal({
       id: `custom-${Date.now()}`,
       source,
       pillar,
-      format,
+      format: parsed.type === 'reel' ? 'reel' : format,
       creatorHandle: cleanHandle,
       creatorName: cleanHandle,
       title: title.trim(),
       captionPreview: `Live Instagram embed added for @${cleanHandle}.`,
-      instagramUrl: `https://www.instagram.com/p/${shortcode}/`,
-      embedShortcode: shortcode,
-      vibeTag: 'Live IG Embed',
+      instagramUrl: `https://www.instagram.com/${parsed.type}/${parsed.shortcode}/`,
+      embedShortcode: parsed.shortcode,
+      embedType: parsed.type,
+      vibeTag: parsed.type === 'reel' ? 'Live IG Reel' : 'Live IG Embed',
     });
     setTitle('');
     setEmbedInput('');
@@ -66,16 +67,17 @@ export function ManageEmbedsModal({
 
   const handleAttachUrl = (tpl: InspirationTemplate) => {
     const raw = draftUrls[tpl.id] ?? '';
-    const shortcode = extractInstagramShortcode(raw);
-    if (!shortcode) {
+    const parsed = extractInstagramEmbed(raw);
+    if (!parsed) {
       onNotify('Paste a valid Instagram post/reel URL or <blockquote> embed code.');
       return;
     }
     onUpdateTemplate(tpl.id, {
-      embedShortcode: shortcode,
-      instagramUrl: `https://www.instagram.com/p/${shortcode}/`,
+      embedShortcode: parsed.shortcode,
+      embedType: parsed.type,
+      instagramUrl: `https://www.instagram.com/${parsed.type}/${parsed.shortcode}/`,
       isPlaceholder: false,
-      vibeTag: 'Live IG Embed',
+      vibeTag: parsed.type === 'reel' ? 'Live IG Reel' : 'Live IG Embed',
     });
     setDraftUrls((prev) => ({ ...prev, [tpl.id]: '' }));
     onNotify(`Updated @${tpl.creatorHandle} with live Instagram embed!`);

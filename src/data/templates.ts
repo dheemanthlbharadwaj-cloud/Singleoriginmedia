@@ -1,15 +1,26 @@
 import { InspirationTemplate } from '../types';
 
 /**
- * Helper to extract an Instagram shortcode from any post/reel URL or raw blockquote embed HTML.
+ * Helper to extract an Instagram shortcode and type ('p' | 'reel') from any post/reel URL or raw blockquote embed HTML.
  */
-export function extractInstagramShortcode(input: string): string | null {
+export function extractInstagramEmbed(
+  input: string,
+): { shortcode: string; type: 'p' | 'reel' } | null {
   const trimmed = input.trim();
   if (!trimmed) return null;
-  const match = trimmed.match(/instagram\.com\/(?:p|reel|tv)\/([A-Za-z0-9_-]+)/i);
-  if (match && match[1]) return match[1];
-  if (/^[A-Za-z0-9_-]{8,16}$/.test(trimmed)) return trimmed;
+  const match = trimmed.match(/instagram\.com\/(p|reel|tv)\/([A-Za-z0-9_-]+)/i);
+  if (match && match[2]) {
+    return {
+      type: match[1].toLowerCase() === 'reel' ? 'reel' : 'p',
+      shortcode: match[2],
+    };
+  }
+  if (/^[A-Za-z0-9_-]{8,16}$/.test(trimmed)) return { type: 'p', shortcode: trimmed };
   return null;
+}
+
+export function extractInstagramShortcode(input: string): string | null {
+  return extractInstagramEmbed(input)?.shortcode ?? null;
 }
 
 export const INITIAL_TEMPLATES: InspirationTemplate[] = [
@@ -111,6 +122,119 @@ export const INITIAL_TEMPLATES: InspirationTemplate[] = [
     captionPreview: 'A live embedded post from Maiki (@anmaiki1). Swipe or interact directly inside the card.',
     instagramUrl: 'https://www.instagram.com/p/DhDmx2xoWFl/',
     embedShortcode: 'DhDmx2xoWFl',
+    embedType: 'p',
+    vibeTag: 'Live IG Embed',
+  },
+  {
+    id: 'ig-lydiajml',
+    source: 'other',
+    pillar: 'proof',
+    format: 'carousel',
+    creatorHandle: 'lydiajml',
+    creatorName: 'Lydia J Realtor',
+    title: 'Realtor Feature by Lydia J',
+    captionPreview: 'A live embedded post from Lydia J Realtor (@lydiajml). Swipe or interact directly inside the card.',
+    instagramUrl: 'https://www.instagram.com/p/DhFjqlUk0n3/',
+    embedShortcode: 'DhFjqlUk0n3',
+    embedType: 'p',
+    vibeTag: 'Live IG Embed',
+  },
+  {
+    id: 'ig-dmndlegacygroup',
+    source: 'other',
+    pillar: 'proof',
+    format: 'reel',
+    creatorHandle: 'dmndlegacygroup',
+    creatorName: 'DMND Legacy Group',
+    title: 'Team Showcase Reel — DMND Legacy Group',
+    captionPreview: 'A live embedded reel from DMND Legacy Group (@dmndlegacygroup).',
+    instagramUrl: 'https://www.instagram.com/reel/DgLvfB8R42C/',
+    embedShortcode: 'DgLvfB8R42C',
+    embedType: 'reel',
+    vibeTag: 'Live IG Reel',
+  },
+  {
+    id: 'ig-incomeinsurance',
+    source: 'other',
+    pillar: 'authority',
+    format: 'carousel',
+    creatorHandle: 'incomeinsurance',
+    creatorName: 'Income Insurance',
+    title: 'Income Insurance Feature Post',
+    captionPreview: 'A live embedded post from Income Insurance (@incomeinsurance).',
+    instagramUrl: 'https://www.instagram.com/p/DgKO_sxMWZ5/',
+    embedShortcode: 'DgKO_sxMWZ5',
+    embedType: 'p',
+    vibeTag: 'Live IG Embed',
+  },
+  {
+    id: 'ig-millennialmegs',
+    source: 'other',
+    pillar: 'authority',
+    format: 'carousel',
+    creatorHandle: 'millennialmegs',
+    creatorName: 'Megan Gallant | Realtor Systems & SOPs',
+    title: 'Realtor Systems & SOPs by Megan Gallant',
+    captionPreview: 'A live embedded post from Megan Gallant (@millennialmegs).',
+    instagramUrl: 'https://www.instagram.com/p/DgtVrX4F3t2/',
+    embedShortcode: 'DgtVrX4F3t2',
+    embedType: 'p',
+    vibeTag: 'Live IG Embed',
+  },
+  {
+    id: 'ig-pearlyn-ang',
+    source: 'other',
+    pillar: 'personal',
+    format: 'carousel',
+    creatorHandle: 'pearlyn_ang',
+    creatorName: 'Pearlyn Ang',
+    title: 'Personal Brand Post by Pearlyn Ang',
+    captionPreview: 'A live embedded post from Pearlyn Ang (@pearlyn_ang).',
+    instagramUrl: 'https://www.instagram.com/p/DhFjVF3kmSz/',
+    embedShortcode: 'DhFjVF3kmSz',
+    embedType: 'p',
+    vibeTag: 'Live IG Embed',
+  },
+  {
+    id: 'ig-elioratanx',
+    source: 'other',
+    pillar: 'personal',
+    format: 'carousel',
+    creatorHandle: 'elioratanx',
+    creatorName: 'Eliora Tan',
+    title: 'Personal Feature by Eliora Tan',
+    captionPreview: 'A live embedded post from Eliora Tan (@elioratanx).',
+    instagramUrl: 'https://www.instagram.com/p/Dg65qKWI2wP/',
+    embedShortcode: 'Dg65qKWI2wP',
+    embedType: 'p',
+    vibeTag: 'Live IG Embed',
+  },
+  {
+    id: 'ig-benben-daman',
+    source: 'other',
+    pillar: 'trends',
+    format: 'reel',
+    creatorHandle: 'benben_daman',
+    creatorName: 'Benjamin Ng',
+    title: 'Trending Reel by Benjamin Ng',
+    captionPreview: 'A live embedded reel from Benjamin Ng (@benben_daman).',
+    instagramUrl: 'https://www.instagram.com/reel/Dg9Kg-wuBSo/',
+    embedShortcode: 'Dg9Kg-wuBSo',
+    embedType: 'reel',
+    vibeTag: 'Live IG Reel',
+  },
+  {
+    id: 'ig-shelbstterr',
+    source: 'other',
+    pillar: 'trends',
+    format: 'carousel',
+    creatorHandle: 'shelbstterr',
+    creatorName: 'Shelby~',
+    title: 'Creator Trend Post by Shelby',
+    captionPreview: 'A live embedded post from Shelby~ (@shelbstterr).',
+    instagramUrl: 'https://www.instagram.com/p/Dgb94gqlD_K/',
+    embedShortcode: 'Dgb94gqlD_K',
+    embedType: 'p',
     vibeTag: 'Live IG Embed',
   },
 

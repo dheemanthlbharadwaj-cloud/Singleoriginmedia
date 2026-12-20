@@ -210,6 +210,7 @@ export function Section2Breakdown({
             {hasLiveEmbed ? (
               <InstagramEmbedFrame
                 shortcode={currentTemplate.embedShortcode!}
+                embedType={currentTemplate.embedType}
                 creatorHandle={currentTemplate.creatorHandle}
                 title={currentTemplate.title}
               />
