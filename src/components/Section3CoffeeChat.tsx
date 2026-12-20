@@ -46,7 +46,7 @@ export function Section3CoffeeChat({
           About our <span>coffee chat</span> &amp; next steps
         </h1>
         <p className="hero-desc">
-          A few quick questions so we can walk into our next call with a sharp, tailored game plan
+          A few quick questions so we can walk into our next call with a clear plan
           for <strong>{form.clientName || 'your brand'}</strong>.
         </p>
       </section>
@@ -61,7 +61,7 @@ export function Section3CoffeeChat({
           </span>
         </h2>
         <p className="q-help">
-          Honest feedback helps me nail your voice faster — no feelings hurt! (Optional)
+          Honest feedback helps me nail your voice faster, no feelings hurt! (Optional)
         </p>
         <textarea
           className="textarea-input"
@@ -80,7 +80,7 @@ export function Section3CoffeeChat({
             direction you loved)?
           </span>
         </h2>
-        <p className="q-help">Optional — tell us what excited you most.</p>
+        <p className="q-help">Optional. Tell us what excited you most.</p>
         <textarea
           className="textarea-input"
           placeholder="e.g. The myth-busting reel angle, the warm cream aesthetic..."
@@ -119,7 +119,7 @@ export function Section3CoffeeChat({
               >
                 <span className="check-box">{checked && <Check size={13} strokeWidth={3} />}</span>
                 <span className="check-label">
-                  <strong>{pillar.label}</strong> —{' '}
+                  <strong>{pillar.label}</strong>:{' '}
                   <span style={{ color: 'var(--ink-secondary)', fontWeight: 600 }}>
                     {pillar.longDesc}
                   </span>
@@ -259,7 +259,7 @@ export function Section3CoffeeChat({
           <span className="section-num-badge">6</span>
           What&apos;s the #1 thing making content hard for you right now?
         </h2>
-        <p className="q-help">Optional — e.g. no time, camera shy, running out of ideas.</p>
+        <p className="q-help">Optional (e.g. no time, camera shy, running out of ideas).</p>
         <input
           type="text"
           className="text-input"
@@ -345,7 +345,7 @@ export function Section3CoffeeChat({
           When works best for our next meeting (Online)?
         </h2>
         <p className="q-help">
-          Showing next week — earliest selectable date is <strong>{minMeetingDate}</strong> (7 days
+          Showing next week. Earliest selectable date is <strong>{minMeetingDate}</strong> (7 days
           from today).
         </p>
 
@@ -382,7 +382,7 @@ export function Section3CoffeeChat({
           <span className="section-num-badge">10</span>
           Anything else on your mind?
         </h2>
-        <p className="q-help">Optional — drop any links, ideas, or questions here.</p>
+        <p className="q-help">Optional. Drop any links, ideas, or questions here.</p>
         <textarea
           className="textarea-input"
           placeholder="Tell us anything else we should know..."

@@ -3,7 +3,6 @@ import {
   ArrowRight,
   GalleryHorizontalEnd,
   LayoutGrid,
-  Sparkles,
   User,
 } from 'lucide-react';
 import { InspirationTemplate, Pillar } from '../types';
@@ -61,14 +60,14 @@ export function Section1Selection({
       {/* Hero Banner */}
       <section className="hero-card">
         <div className="hero-eyebrow">
-          <Sparkles size={14} /> Single Origin Media · Client Onboarding
+          Single Origin Media · Client Onboarding
         </div>
         <h1 className="hero-title">
           Let&apos;s find your <span>content vibe</span> before our next chat
         </h1>
         <p className="hero-desc">
           Select the Instagram posts, carousels, and reels that feel closest to what you&apos;d
-          love to create. Next, you can quickly tell us what stood out — or skip straight to our
+          love to create. Next, you can quickly tell us what stood out, or skip straight to our
           strategy questions.
         </p>
       </section>
@@ -128,7 +127,7 @@ export function Section1Selection({
           <div>
             <h2 className="section-heading">
               <span className="section-num-badge">2</span>
-              Inspiration Templates — From My Content
+              Inspiration Templates: From My Content
             </h2>
             <p className="section-subtext">
               Posts from{' '}
@@ -171,7 +170,7 @@ export function Section1Selection({
           <div>
             <h2 className="section-heading">
               <span className="section-num-badge">3</span>
-              Inspiration Templates — From Other Content
+              Inspiration Templates: From Other Content
             </h2>
             <p className="section-subtext">
               Browse {otherTemplates.length} curated references grouped by content pillar.{' '}
@@ -291,7 +290,7 @@ export function Section1Selection({
           </strong>
           <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--ink-muted)' }}>
             {selectedIds.length === 0
-              ? 'Pick at least one template — or continue straight to Section 3'
+              ? 'Pick at least one template, or continue straight to Section 3'
               : 'Next: Share what you like or dislike about each pick (or skip anytime)'}
           </span>
         </div>

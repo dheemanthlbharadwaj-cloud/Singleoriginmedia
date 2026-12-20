@@ -1,10 +1,10 @@
 import {
+  Check,
   CheckCircle2,
   Copy,
   Download,
   FolderUp,
   RotateCcw,
-  Sparkles,
 } from 'lucide-react';
 import { SavedSubmission } from '../types';
 
@@ -31,7 +31,7 @@ export function CompletionScreen({
       </div>
 
       <div className="hero-eyebrow" style={{ marginBottom: 10 }}>
-        <Sparkles size={13} /> Saved for Single Origin Media
+        <Check size={13} /> Saved for Single Origin Media
       </div>
 
       <h1 className="hero-title" style={{ marginBottom: 8 }}>
@@ -79,7 +79,7 @@ export function CompletionScreen({
           via chat!
         </p>
         <p style={{ margin: 0, fontWeight: 800, color: 'var(--maroon)' }}>
-          Talk to you next week! ☕️
+          Talk to you next week!
         </p>
       </div>
 

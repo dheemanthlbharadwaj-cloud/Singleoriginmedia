@@ -26,7 +26,7 @@ export function extractInstagramShortcode(input: string): string | null {
 export const INITIAL_TEMPLATES: InspirationTemplate[] = [
   // =========================================================================
   // FROM MY CONTENT (@singleoriginmedia.sg)
-  // Editable slots — replace with live @singleoriginmedia.sg links anytime
+  // Editable slots: replace with live @singleoriginmedia.sg links anytime
   // via the "Manage Embeds" button in the footer.
   // =========================================================================
   {
@@ -37,7 +37,7 @@ export const INITIAL_TEMPLATES: InspirationTemplate[] = [
     creatorHandle: 'singleoriginmedia.sg',
     creatorName: 'Single Origin Media',
     title: 'Client Transformation & Results Breakdown',
-    captionPreview: 'Sample Proof slot — paste your @singleoriginmedia.sg post link in Manage Embeds to go live.',
+    captionPreview: 'Sample Proof slot. Paste your @singleoriginmedia.sg post link in Manage Embeds to go live.',
     vibeTag: 'Maroon & Cream Signature',
     isPlaceholder: true,
     instagramUrl: 'https://www.instagram.com/singleoriginmedia.sg/',
@@ -50,7 +50,7 @@ export const INITIAL_TEMPLATES: InspirationTemplate[] = [
     creatorHandle: 'singleoriginmedia.sg',
     creatorName: 'Single Origin Media',
     title: 'Content Pillar Playbook for SG Agents',
-    captionPreview: 'Sample Authority slot — paste your @singleoriginmedia.sg post link in Manage Embeds to go live.',
+    captionPreview: 'Sample Authority slot. Paste your @singleoriginmedia.sg post link in Manage Embeds to go live.',
     vibeTag: 'Educational Carousel',
     isPlaceholder: true,
     instagramUrl: 'https://www.instagram.com/singleoriginmedia.sg/',
@@ -63,7 +63,7 @@ export const INITIAL_TEMPLATES: InspirationTemplate[] = [
     creatorHandle: 'singleoriginmedia.sg',
     creatorName: 'Single Origin Media',
     title: 'Founder Story & Behind the Scenes',
-    captionPreview: 'Sample Personal slot — paste your @singleoriginmedia.sg post link in Manage Embeds to go live.',
+    captionPreview: 'Sample Personal slot. Paste your @singleoriginmedia.sg post link in Manage Embeds to go live.',
     vibeTag: 'Warm Storytelling',
     isPlaceholder: true,
     instagramUrl: 'https://www.instagram.com/singleoriginmedia.sg/',
@@ -76,7 +76,7 @@ export const INITIAL_TEMPLATES: InspirationTemplate[] = [
     creatorHandle: 'singleoriginmedia.sg',
     creatorName: 'Single Origin Media',
     title: '2026 Relatable Agent Hook Format',
-    captionPreview: 'Sample Trends slot — paste your @singleoriginmedia.sg post link in Manage Embeds to go live.',
+    captionPreview: 'Sample Trends slot. Paste your @singleoriginmedia.sg post link in Manage Embeds to go live.',
     vibeTag: 'Trending Audio Hook',
     isPlaceholder: true,
     instagramUrl: 'https://www.instagram.com/singleoriginmedia.sg/',
@@ -146,7 +146,7 @@ export const INITIAL_TEMPLATES: InspirationTemplate[] = [
     format: 'reel',
     creatorHandle: 'dmndlegacygroup',
     creatorName: 'DMND Legacy Group',
-    title: 'Team Showcase Reel — DMND Legacy Group',
+    title: 'Team Showcase Reel: DMND Legacy Group',
     captionPreview: 'A live embedded reel from DMND Legacy Group (@dmndlegacygroup).',
     instagramUrl: 'https://www.instagram.com/reel/DgLvfB8R42C/',
     embedShortcode: 'DgLvfB8R42C',
@@ -239,7 +239,7 @@ export const INITIAL_TEMPLATES: InspirationTemplate[] = [
   },
 
   // =========================================================================
-  // FROM OTHER CONTENT — PROOF (Results, case studies, process, team wins)
+  // FROM OTHER CONTENT: PROOF (Results, case studies, process, team wins)
   // =========================================================================
   {
     id: 'ref-itsmeee-prequalify',
@@ -319,7 +319,7 @@ export const INITIAL_TEMPLATES: InspirationTemplate[] = [
   },
 
   // =========================================================================
-  // FROM OTHER CONTENT — AUTHORITY (Tips, myth-busting, frameworks)
+  // FROM OTHER CONTENT: AUTHORITY (Tips, myth-busting, frameworks)
   // =========================================================================
   {
     id: 'ref-jackcarnes-agency',
@@ -487,14 +487,14 @@ export const INITIAL_TEMPLATES: InspirationTemplate[] = [
     format: 'reel',
     creatorHandle: 'albertcannfinance',
     creatorName: 'albertcannfinance',
-    title: 'A 9-to-5 Isn\'t Dangerous — Relying on It Is',
+    title: 'A 9-to-5 Isn\'t Dangerous, Relying on It Is',
     captionPreview: 'Architectural steps walk B-roll with bold black-outlined caption and "(Read caption)" CTA.',
     imageUrl: '/images/albert-9to5-plan.jpg',
     vibeTag: 'Read-Caption Hook',
   },
 
   // =========================================================================
-  // FROM OTHER CONTENT — PERSONAL (Origin stories, values, relatable POV)
+  // FROM OTHER CONTENT: PERSONAL (Origin stories, values, relatable POV)
   // =========================================================================
   {
     id: 'ref-itsmeee-smm-intro',
@@ -550,7 +550,7 @@ export const INITIAL_TEMPLATES: InspirationTemplate[] = [
   },
 
   // =========================================================================
-  // FROM OTHER CONTENT — TRENDS (Humor, memes, viral shareables)
+  // FROM OTHER CONTENT: TRENDS (Humor, memes, viral shareables)
   // =========================================================================
   {
     id: 'ref-theavosocial-battery',
@@ -585,7 +585,7 @@ export const INITIAL_TEMPLATES: InspirationTemplate[] = [
     creatorHandle: 'dionyxius',
     creatorName: 'dionyxius',
     title: 'Told Him I Bring 6 Figures Home',
-    captionPreview: 'Visual pun meme holding 6 miniature figurines — super shareable light-hearted trend.',
+    captionPreview: 'Visual pun meme holding 6 miniature figurines, a light-hearted shareable trend.',
     imageUrl: '/images/dionyxius-6figures.jpg',
     vibeTag: 'Visual Pun Meme',
   },
@@ -597,7 +597,7 @@ export const INITIAL_TEMPLATES: InspirationTemplate[] = [
     creatorHandle: 'dandyprintsuk',
     creatorName: 'dandyprintsuk',
     title: 'Running Social Media in 2026 Like...',
-    captionPreview: '"Like making up a dance in your bedroom when you\'re 10 — then your mum claps."',
+    captionPreview: '"Like making up a dance in your bedroom when you\'re 10, then your mum claps."',
     imageUrl: '/images/dandyprints-2026.jpg',
     vibeTag: 'Shareable Quote Meme',
   },

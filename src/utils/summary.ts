@@ -23,7 +23,7 @@ function labelFor(options: { id: string; label: string }[], id: string): string 
 
 export function buildSummaryText(sub: SavedSubmission): string {
   const lines: string[] = [
-    `SINGLE ORIGIN MEDIA — CLIENT CONTENT BRIEF`,
+    `SINGLE ORIGIN MEDIA: CLIENT CONTENT BRIEF`,
     `Client: ${sub.clientName} (@${sub.instagramHandle})`,
     `Submitted: ${new Date(sub.submittedAt).toLocaleString()}`,
     ``,

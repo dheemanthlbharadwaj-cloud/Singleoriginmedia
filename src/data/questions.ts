@@ -115,7 +115,7 @@ export const AVOID_OPTIONS = [
   { id: 'no_cringe_trends', label: 'Cringey trends (dancing, lip-syncing, skits)' },
   { id: 'no_slang_memes', label: 'Slang, memes, or overly casual humor' },
   { id: 'no_hard_sell', label: 'Hard-selling or pushy promotional tones' },
-  { id: 'no_sensitive_topics', label: 'Specific topics (pricing, politics, competitors — note below)' },
+  { id: 'no_sensitive_topics', label: 'Specific topics (pricing, politics, competitors, note below)' },
   { id: 'no_extreme_aesthetic', label: 'Overly corporate or overly raw aesthetics' },
 ];
 
@@ -130,13 +130,13 @@ export const GOAL_OPTIONS = [
 export const APPROVAL_OPTIONS = [
   { id: 'every_post', label: 'Approve every post before it goes out' },
   { id: 'monthly_calendar', label: 'Approve monthly calendar / ideas, then go ahead' },
-  { id: 'full_freedom', label: 'Full creative freedom — I trust your judgment!' },
+  { id: 'full_freedom', label: 'Full creative freedom, I trust your judgment!' },
 ];
 
 export const AUTOPOST_OPTIONS = [
-  { id: 'yes', label: "Yes — I'd love autoposting once the contract starts" },
-  { id: 'no', label: "No — I'll review and post everything manually" },
-  { id: 'unsure', label: "Unsure for now — let's discuss on our next call" },
+  { id: 'yes', label: "Yes, I'd love autoposting once the contract starts" },
+  { id: 'no', label: "No, I'll review and post everything manually" },
+  { id: 'unsure', label: "Unsure for now, let's discuss on our next call" },
 ];
 
 export const TIME_SLOT_OPTIONS = [

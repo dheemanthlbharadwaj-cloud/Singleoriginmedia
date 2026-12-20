@@ -22,7 +22,7 @@ import { ManageEmbedsModal } from './components/ManageEmbedsModal';
 import { ResponsesModal } from './components/ResponsesModal';
 import { buildSummaryText, downloadJson, getDatePlusDays } from './utils/summary';
 
-const STORAGE_TEMPLATES = 'som_templates_v2';
+const STORAGE_TEMPLATES = 'som_templates_v3';
 const STORAGE_RESPONSES = 'som_responses_v1';
 const STORAGE_DRAFT = 'som_draft_v1';
 
@@ -245,7 +245,7 @@ export function App() {
       await navigator.clipboard.writeText(buildSummaryText(latestSubmission));
       notify('Response summary copied to clipboard!');
     } catch {
-      notify('Could not copy automatically — try Download JSON.');
+      notify('Could not copy automatically. Try Download JSON.');
     }
   };
 
@@ -416,7 +416,6 @@ export function App() {
       <footer className="site-footer">
         <div className="site-footer-inner">
           <span>
-            Curated with love by{' '}
             <a
               href="https://www.instagram.com/singleoriginmedia.sg/"
               target="_blank"
