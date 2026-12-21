@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  BarChart3,
   Check,
   ClipboardList,
   Instagram,
@@ -20,6 +21,7 @@ import { CompletionScreen } from './components/CompletionScreen';
 import { ImagePreviewModal } from './components/ImagePreviewModal';
 import { ManageEmbedsModal } from './components/ManageEmbedsModal';
 import { ResponsesModal } from './components/ResponsesModal';
+import { ResponseDashboard } from './components/ResponseDashboard';
 import { getDatePlusDays } from './utils/summary';
 
 const STORAGE_TEMPLATES = 'som_templates_v7';
@@ -67,14 +69,16 @@ function loadJson<T>(key: string, fallback: T): T {
 export function App() {
   const minMeetingDate = useMemo(() => getDatePlusDays(7), []);
 
-  // Admin tools (Responses & Manage Embeds) stay completely hidden from clients.
-  // Visit /#admin to open them when needed.
-  const [isAdmin, setIsAdmin] = useState(
-    () => typeof window !== 'undefined' && window.location.hash === '#admin',
+  // Admin tools & Response Dashboard stay completely hidden from clients.
+  // Visit /#dashboard for the live Google Sheet dashboard, or /#admin for embed management.
+  const [hashRoute, setHashRoute] = useState(
+    () => (typeof window !== 'undefined' ? window.location.hash : ''),
   );
+  const isAdmin = hashRoute === '#admin';
+  const isDashboard = hashRoute === '#dashboard';
 
   useEffect(() => {
-    const onHash = () => setIsAdmin(window.location.hash === '#admin');
+    const onHash = () => setHashRoute(window.location.hash);
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
@@ -281,6 +285,24 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  if (isDashboard) {
+    return (
+      <>
+        <ResponseDashboard
+          onBackToForm={() => {
+            window.location.hash = '';
+          }}
+          onNotify={notify}
+        />
+        {toast && (
+          <div className="toast" role="status">
+            <Check size={15} /> {toast}
+          </div>
+        )}
+      </>
+    );
+  }
+
   return (
     <div className="app-shell">
       <header className="site-header">
@@ -351,15 +373,28 @@ export function App() {
               </button>
             )}
             {isAdmin && (
-              <button
-                type="button"
-                className="icon-text-btn"
-                onClick={() => setResponsesOpen(true)}
-                title="View saved client responses"
-              >
-                <ClipboardList size={15} />
-                <span>Responses{submissions.length > 0 ? ` (${submissions.length})` : ''}</span>
-              </button>
+              <>
+                <button
+                  type="button"
+                  className="icon-text-btn"
+                  onClick={() => {
+                    window.location.hash = '#dashboard';
+                  }}
+                  title="Open live Google Sheet dashboard"
+                >
+                  <BarChart3 size={15} />
+                  <span>Dashboard</span>
+                </button>
+                <button
+                  type="button"
+                  className="icon-text-btn"
+                  onClick={() => setResponsesOpen(true)}
+                  title="View local browser responses"
+                >
+                  <ClipboardList size={15} />
+                  <span>Local{submissions.length > 0 ? ` (${submissions.length})` : ''}</span>
+                </button>
+              </>
             )}
           </div>
         </div>
