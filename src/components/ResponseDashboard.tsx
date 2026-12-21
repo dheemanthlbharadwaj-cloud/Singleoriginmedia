@@ -6,6 +6,8 @@ import {
   Check,
   Copy,
   ExternalLink,
+  FileSpreadsheet,
+  FileText,
   RefreshCw,
   Search,
   ThumbsDown,
@@ -21,6 +23,7 @@ import {
   formatReadableDate,
   parseSheetResponses,
 } from '../utils/sheetParser';
+import { downloadClientCsv, downloadClientDoc } from '../utils/clientExport';
 import { Pillar } from '../types';
 
 interface ResponseDashboardProps {
@@ -377,15 +380,39 @@ export function ResponseDashboard({ onBackToForm, onNotify }: ResponseDashboardP
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      className="btn-secondary"
-                      style={{ padding: '9px 16px', fontSize: '0.84rem' }}
-                      onClick={() => copyBrief(activeClient)}
-                    >
-                      {copiedId === activeClient.id ? <Check size={15} /> : <Copy size={15} />}
-                      {copiedId === activeClient.id ? 'Copied' : 'Copy Brief'}
-                    </button>
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        className="btn-secondary"
+                        style={{ padding: '8px 13px', fontSize: '0.82rem' }}
+                        onClick={() => copyBrief(activeClient)}
+                      >
+                        {copiedId === activeClient.id ? <Check size={14} /> : <Copy size={14} />}
+                        {copiedId === activeClient.id ? 'Copied' : 'Copy Brief'}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-secondary"
+                        style={{ padding: '8px 13px', fontSize: '0.82rem' }}
+                        onClick={() => {
+                          downloadClientCsv(activeClient);
+                          onNotify(`Downloaded CSV for ${activeClient.clientName}`);
+                        }}
+                      >
+                        <FileSpreadsheet size={14} /> CSV
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-primary"
+                        style={{ padding: '8px 15px', fontSize: '0.82rem' }}
+                        onClick={() => {
+                          downloadClientDoc(activeClient);
+                          onNotify(`Downloaded Doc for ${activeClient.clientName}`);
+                        }}
+                      >
+                        <FileText size={14} /> Export Doc
+                      </button>
+                    </div>
                   </div>
 
                   {/* Next Meeting callout */}
