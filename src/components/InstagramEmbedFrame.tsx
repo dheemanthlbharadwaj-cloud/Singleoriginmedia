@@ -9,8 +9,10 @@ interface InstagramEmbedFrameProps {
 }
 
 /**
- * Renders Instagram's native interactive embed iframe (carousel-swipeable!)
- * with a clean graceful fallback link if Instagram blocks framing in the current environment.
+ * Renders Instagram's native interactive embed iframe.
+ * Uses the clean /embed/ endpoint (no bloated caption block) so carousel
+ * swipe arrows and video play controls stay fully visible.
+ * Note: Instagram blocks forced video autoplay inside cross-origin iframes.
  */
 export function InstagramEmbedFrame({
   shortcode,
@@ -20,14 +22,14 @@ export function InstagramEmbedFrame({
 }: InstagramEmbedFrameProps) {
   const [loaded, setLoaded] = useState(false);
   const permalink = `https://www.instagram.com/${embedType}/${shortcode}/`;
-  const embedSrc = `https://www.instagram.com/${embedType}/${shortcode}/embed/captioned/`;
+  const embedSrc = `https://www.instagram.com/${embedType}/${shortcode}/embed/`;
 
   return (
     <div className="ig-iframe-wrap">
       {!loaded && (
         <div className="ig-embed-loading">
-          <Instagram size={26} color="#9E1B32" />
-          <span>Loading @{creatorHandle} post…</span>
+          <Instagram size={24} color="#9E1B32" />
+          <span>@{creatorHandle}</span>
           <a
             href={permalink}
             target="_blank"
@@ -37,7 +39,7 @@ export function InstagramEmbedFrame({
               alignItems: 'center',
               gap: 4,
               fontSize: '0.76rem',
-              marginTop: 4,
+              marginTop: 2,
             }}
           >
             Open on Instagram <ExternalLink size={12} />
@@ -48,10 +50,10 @@ export function InstagramEmbedFrame({
         src={embedSrc}
         title={`${title} by @${creatorHandle}`}
         loading="lazy"
-        scrolling="no"
         allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+        allowFullScreen
         onLoad={() => setLoaded(true)}
-        style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.25s ease' }}
+        style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.2s ease' }}
       />
     </div>
   );

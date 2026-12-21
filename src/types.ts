@@ -59,6 +59,7 @@ export interface FormState {
   autoposting: string;
   nextMeetingDate: string;
   nextMeetingTime: string;
+  nextMeetingLater: boolean;
   anythingElse: string;
 }
 

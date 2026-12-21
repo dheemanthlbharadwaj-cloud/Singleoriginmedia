@@ -101,7 +101,11 @@ export function buildSummaryText(sub: SavedSubmission): string {
     lines.push(`- Autoposting: ${labelFor(AUTOPOST_OPTIONS, sub.autoposting)}`);
   }
   lines.push(
-    `- Next meeting: ${sub.nextMeetingDate || 'TBD'}${sub.nextMeetingTime ? ` (${sub.nextMeetingTime})` : ''}`,
+    `- Next meeting: ${
+      sub.nextMeetingLater
+        ? "I'll let you know at a later date"
+        : `${sub.nextMeetingDate || 'TBD'}${sub.nextMeetingTime ? ` (${sub.nextMeetingTime})` : ''}`
+    }`,
   );
   if (sub.anythingElse) lines.push(`- Anything else: ${sub.anythingElse}`);
 
@@ -167,8 +171,8 @@ export function downloadCsv(submissions: SavedSubmission[]) {
       s.biggestChallenge,
       s.approvalStyle ? labelFor(APPROVAL_OPTIONS, s.approvalStyle) : '',
       s.autoposting ? labelFor(AUTOPOST_OPTIONS, s.autoposting) : '',
-      s.nextMeetingDate,
-      s.nextMeetingTime,
+      s.nextMeetingLater ? "I'll let you know at a later date" : s.nextMeetingDate,
+      s.nextMeetingLater ? '' : s.nextMeetingTime,
       s.analysisDisagree,
       s.analysisStandout,
       s.anythingElse,

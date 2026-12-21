@@ -3,7 +3,6 @@ import {
   ArrowRight,
   GalleryHorizontalEnd,
   LayoutGrid,
-  User,
 } from 'lucide-react';
 import { InspirationTemplate, Pillar } from '../types';
 import { PILLARS } from '../data/questions';
@@ -21,7 +20,7 @@ interface Section1SelectionProps {
   onToggleTemplate: (id: string) => void;
   onSetManyTemplates: (ids: string[], select: boolean) => void;
   onPreview: (template: InspirationTemplate) => void;
-  onOpenManage: () => void;
+  onOpenManage?: () => void;
   onContinue: () => void;
 }
 
@@ -53,36 +52,16 @@ export function Section1Selection({
     activePillarFilter === 'all' ? PILLARS : PILLARS.filter((p) => p.id === activePillarFilter);
 
   const selectedMineCount = myIds.filter((id) => selectedSet.has(id)).length;
-  const selectedOtherCount = otherTemplates.filter((t) => selectedSet.has(t.id)).length;
 
   return (
     <div>
-      {/* Hero Banner */}
-      <section className="hero-card">
-        <div className="hero-eyebrow">
-          Single Origin Media · Client Onboarding
-        </div>
-        <h1 className="hero-title">
-          Let&apos;s find your <span>content vibe</span> before our next chat
-        </h1>
-        <p className="hero-desc">
-          Select the Instagram posts, carousels, and reels that feel closest to what you&apos;d
-          love to create. Next, you can quickly tell us what stood out, or skip straight to our
-          strategy questions.
-        </p>
-      </section>
-
       {/* 1. Client Info */}
       <section className="section-card">
-        <div className="card-header-row" style={{ marginBottom: 14 }}>
-          <div>
-            <h2 className="section-heading">
-              <span className="section-num-badge">1</span>
-              About You
-            </h2>
-            <p className="section-subtext">So we can pair your picks with your brand profile.</p>
-          </div>
-          <User size={20} color="#9E1B32" />
+        <div className="card-header-row" style={{ marginBottom: 16 }}>
+          <h2 className="section-heading">
+            <span className="section-num-badge">1</span>
+            About You
+          </h2>
         </div>
 
         <div className="form-grid-2">
@@ -94,7 +73,7 @@ export function Section1Selection({
               id="client-name"
               type="text"
               className="text-input"
-              placeholder="e.g. Sarah Tan Advisory"
+              placeholder="Name or brand"
               value={clientName}
               onChange={(e) => onChangeName(e.target.value)}
             />
@@ -103,7 +82,7 @@ export function Section1Selection({
 
           <div className="field-group">
             <label htmlFor="ig-handle" className="field-label">
-              Instagram Username <span className="req-star">*</span>
+              Username <span className="req-star">*</span>
             </label>
             <div className="handle-input-wrap">
               <span className="handle-prefix">@</span>
@@ -111,7 +90,7 @@ export function Section1Selection({
                 id="ig-handle"
                 type="text"
                 className="text-input"
-                placeholder="yourhandle.sg"
+                placeholder="yourhandle"
                 value={instagramHandle}
                 onChange={(e) => onChangeHandle(e.target.value.replace(/^@+/, ''))}
               />
@@ -124,24 +103,10 @@ export function Section1Selection({
       {/* 2. From My Content */}
       <section className="section-card">
         <div className="card-header-row">
-          <div>
-            <h2 className="section-heading">
-              <span className="section-num-badge">2</span>
-              Inspiration Templates: From My Content
-            </h2>
-            <p className="section-subtext">
-              Posts from{' '}
-              <a
-                href="https://www.instagram.com/singleoriginmedia.sg/"
-                target="_blank"
-                rel="noreferrer"
-                style={{ fontWeight: 800 }}
-              >
-                @singleoriginmedia.sg
-              </a>
-              . Each card is tagged with its content pillar.
-            </p>
-          </div>
+          <h2 className="section-heading">
+            <span className="section-num-badge">2</span>
+            Inspiration Templates: From My Content
+          </h2>
           <ToggleSwitch
             checked={allMineSelected}
             onChange={(next) => onSetManyTemplates(myIds, next)}
@@ -167,16 +132,10 @@ export function Section1Selection({
       {/* 3. From Other Content (categorized by pillar) */}
       <section className="section-card">
         <div className="card-header-row">
-          <div>
-            <h2 className="section-heading">
-              <span className="section-num-badge">3</span>
-              Inspiration Templates: From Other Content
-            </h2>
-            <p className="section-subtext">
-              Browse {otherTemplates.length} curated references grouped by content pillar.{' '}
-              <strong>{selectedOtherCount}</strong> selected so far.
-            </p>
-          </div>
+          <h2 className="section-heading">
+            <span className="section-num-badge">3</span>
+            Inspiration Templates: From Other Content
+          </h2>
 
           <div className="view-toggle-group" role="group" aria-label="Layout toggle">
             <button
@@ -184,7 +143,7 @@ export function Section1Selection({
               className={`view-toggle-btn ${viewMode === 'scroll' ? 'active' : ''}`}
               onClick={() => setViewMode('scroll')}
             >
-              <GalleryHorizontalEnd size={14} /> Swipe Row
+              <GalleryHorizontalEnd size={14} /> Swipe
             </button>
             <button
               type="button"
@@ -196,14 +155,13 @@ export function Section1Selection({
           </div>
         </div>
 
-        {/* Pillar Quick-Filter Tabs */}
         <div className="pillar-jump-bar">
           <button
             type="button"
             className={`pillar-tab ${activePillarFilter === 'all' ? 'active' : ''}`}
             onClick={() => setActivePillarFilter('all')}
           >
-            All Pillars <span className="count-dot">{otherTemplates.length}</span>
+            All <span className="count-dot">{otherTemplates.length}</span>
           </button>
           {PILLARS.map((pillar) => {
             const count = otherTemplates.filter((t) => t.pillar === pillar.id).length;
@@ -236,20 +194,17 @@ export function Section1Selection({
           return (
             <div key={pillar.id} className="pillar-block">
               <div className="pillar-header">
-                <div className="pillar-title-group">
-                  <span
-                    className="pillar-badge"
-                    style={{
-                      background: pillar.badgeBg,
-                      color: pillar.badgeText,
-                      fontSize: '0.84rem',
-                      padding: '5px 13px',
-                    }}
-                  >
-                    {pillar.label}
-                  </span>
-                  <span className="pillar-desc">{pillar.shortDesc}</span>
-                </div>
+                <span
+                  className="pillar-badge"
+                  style={{
+                    background: pillar.badgeBg,
+                    color: pillar.badgeText,
+                    fontSize: '0.86rem',
+                    padding: '5px 14px',
+                  }}
+                >
+                  {pillar.label}
+                </span>
 
                 <ToggleSwitch
                   checked={allSelected}
@@ -282,20 +237,11 @@ export function Section1Selection({
 
       {/* Sticky Proceed Bar */}
       <div className="sticky-bottom-bar">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-          <strong style={{ fontSize: '0.92rem', color: 'var(--ink)' }}>
-            {selectedIds.length === 0
-              ? 'No templates selected yet'
-              : `${selectedIds.length} inspiration template${selectedIds.length === 1 ? '' : 's'} selected`}
-          </strong>
-          <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--ink-muted)' }}>
-            {selectedIds.length === 0
-              ? 'Pick at least one template, or continue straight to Section 3'
-              : 'Next: Share what you like or dislike about each pick (or skip anytime)'}
-          </span>
-        </div>
+        <strong style={{ fontSize: '0.94rem', color: 'var(--ink)' }}>
+          {selectedIds.length} selected
+        </strong>
         <button type="button" className="btn-primary" onClick={onContinue}>
-          {selectedIds.length > 0 ? 'Continue to Breakdown' : 'Skip to Section 3'}
+          {selectedIds.length > 0 ? 'Continue' : 'Skip to Section 3'}
           <ArrowRight size={17} />
         </button>
       </div>

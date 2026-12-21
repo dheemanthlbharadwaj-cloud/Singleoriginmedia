@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   Check,
-  Coffee,
   ClipboardList,
   Instagram,
   SlidersHorizontal,
@@ -13,6 +12,7 @@ import {
   TemplateFeedback,
 } from './types';
 import { INITIAL_TEMPLATES } from './data/templates';
+import { GOOGLE_SHEET_WEBHOOK_URL } from './config';
 import { Section1Selection } from './components/Section1Selection';
 import { Section2Breakdown } from './components/Section2Breakdown';
 import { Section3CoffeeChat } from './components/Section3CoffeeChat';
@@ -20,11 +20,11 @@ import { CompletionScreen } from './components/CompletionScreen';
 import { ImagePreviewModal } from './components/ImagePreviewModal';
 import { ManageEmbedsModal } from './components/ManageEmbedsModal';
 import { ResponsesModal } from './components/ResponsesModal';
-import { buildSummaryText, downloadJson, getDatePlusDays } from './utils/summary';
+import { getDatePlusDays } from './utils/summary';
 
-const STORAGE_TEMPLATES = 'som_templates_v3';
+const STORAGE_TEMPLATES = 'som_templates_v4';
 const STORAGE_RESPONSES = 'som_responses_v1';
-const STORAGE_DRAFT = 'som_draft_v1';
+const STORAGE_DRAFT = 'som_draft_v2';
 
 type Step = 1 | 2 | 3 | 4;
 
@@ -50,6 +50,7 @@ function makeInitialForm(minDate: string): FormState {
     autoposting: '',
     nextMeetingDate: minDate,
     nextMeetingTime: '',
+    nextMeetingLater: false,
     anythingElse: '',
   };
 }
@@ -65,6 +66,18 @@ function loadJson<T>(key: string, fallback: T): T {
 
 export function App() {
   const minMeetingDate = useMemo(() => getDatePlusDays(7), []);
+
+  // Admin tools (Responses & Manage Embeds) stay completely hidden from clients.
+  // Visit /#admin to open them when needed.
+  const [isAdmin, setIsAdmin] = useState(
+    () => typeof window !== 'undefined' && window.location.hash === '#admin',
+  );
+
+  useEffect(() => {
+    const onHash = () => setIsAdmin(window.location.hash === '#admin');
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
 
   const [templates, setTemplates] = useState<InspirationTemplate[]>(() =>
     loadJson<InspirationTemplate[]>(STORAGE_TEMPLATES, INITIAL_TEMPLATES),
@@ -177,7 +190,7 @@ export function App() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      notify('Please fill in your name and Instagram handle first.');
+      notify('Please fill in your name and username first.');
       return;
     }
 
@@ -190,7 +203,7 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const submission: SavedSubmission = {
       ...form,
       id: `sub-${Date.now()}`,
@@ -204,6 +217,20 @@ export function App() {
       })),
     };
     setSubmissions((prev) => [submission, ...prev]);
+
+    if (GOOGLE_SHEET_WEBHOOK_URL) {
+      try {
+        await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(submission),
+        });
+      } catch {
+        // Keep local save even if network call fails
+      }
+    }
+
     setLatestSubmission(submission);
     localStorage.removeItem(STORAGE_DRAFT);
     setStep(4);
@@ -239,16 +266,6 @@ export function App() {
     notify('Restored default template library.');
   };
 
-  const copySummary = async () => {
-    if (!latestSubmission) return;
-    try {
-      await navigator.clipboard.writeText(buildSummaryText(latestSubmission));
-      notify('Response summary copied to clipboard!');
-    } catch {
-      notify('Could not copy automatically. Try Download JSON.');
-    }
-  };
-
   const goToStep = (target: Step) => {
     if (target === 4) return;
     if (target > 1 && (!form.clientName.trim() || !form.instagramHandle.trim())) {
@@ -257,7 +274,7 @@ export function App() {
         name: !form.clientName.trim() ? 'Please enter your name or brand name.' : undefined,
         handle: !form.instagramHandle.trim() ? 'Please enter your Instagram username.' : undefined,
       });
-      notify('Fill in your name & Instagram handle first.');
+      notify('Fill in your name and username first.');
       return;
     }
     setStep(target);
@@ -274,9 +291,11 @@ export function App() {
             onClick={() => setStep(1)}
             aria-label="Single Origin Media home"
           >
-            <span className="brand-badge">
-              <Coffee size={20} strokeWidth={2.3} />
-            </span>
+            <img
+              src="/images/som-logo.jpg"
+              alt="Single Origin Media"
+              className="brand-logo-img"
+            />
             <span>
               <div className="brand-title">Single Origin Media</div>
               <div className="brand-subtitle">
@@ -292,8 +311,10 @@ export function App() {
                 className={`step-pill ${step === 1 ? 'active' : step > 1 ? 'done' : ''}`}
                 onClick={() => goToStep(1)}
               >
-                <span className="step-num">{step > 1 ? <Check size={12} strokeWidth={3} /> : '1'}</span>
-                Select Inspo
+                <span className="step-num">
+                  {step > 1 ? <Check size={12} strokeWidth={3} /> : '1'}
+                </span>
+                Selection
               </button>
               <span className="step-sep" />
               <button
@@ -302,7 +323,9 @@ export function App() {
                 onClick={() => goToStep(2)}
                 disabled={selectedTemplates.length === 0}
               >
-                <span className="step-num">{step > 2 ? <Check size={12} strokeWidth={3} /> : '2'}</span>
+                <span className="step-num">
+                  {step > 2 ? <Check size={12} strokeWidth={3} /> : '2'}
+                </span>
                 Breakdown
               </button>
               <span className="step-sep" />
@@ -327,15 +350,17 @@ export function App() {
                 {form.selectedTemplateIds.length} picked
               </button>
             )}
-            <button
-              type="button"
-              className="icon-text-btn"
-              onClick={() => setResponsesOpen(true)}
-              title="View saved client responses"
-            >
-              <ClipboardList size={15} />
-              <span>Responses{submissions.length > 0 ? ` (${submissions.length})` : ''}</span>
-            </button>
+            {isAdmin && (
+              <button
+                type="button"
+                className="icon-text-btn"
+                onClick={() => setResponsesOpen(true)}
+                title="View saved client responses"
+              >
+                <ClipboardList size={15} />
+                <span>Responses{submissions.length > 0 ? ` (${submissions.length})` : ''}</span>
+              </button>
+            )}
           </div>
         </div>
       </header>
@@ -359,7 +384,7 @@ export function App() {
             onToggleTemplate={toggleTemplateSelection}
             onSetManyTemplates={setManyTemplates}
             onPreview={setPreviewTemplate}
-            onOpenManage={() => setManageOpen(true)}
+            onOpenManage={isAdmin ? () => setManageOpen(true) : undefined}
             onContinue={handleContinueFromSection1}
           />
         )}
@@ -370,7 +395,24 @@ export function App() {
             feedbackMap={form.templateFeedback}
             onUpdateFeedback={updateFeedback}
             onSkipEntireSection={() => {
-              setForm((prev) => ({ ...prev, section2SkippedAll: true }));
+              setForm((prev) => {
+                const nextFb = { ...prev.templateFeedback };
+                for (const t of selectedTemplates) {
+                  if (!nextFb[t.id] || nextFb[t.id].status === 'pending') {
+                    nextFb[t.id] = {
+                      ...(nextFb[t.id] ?? {
+                        liked: [],
+                        likedOther: '',
+                        disliked: [],
+                        dislikedOther: '',
+                        comments: '',
+                      }),
+                      status: 'skipped',
+                    };
+                  }
+                }
+                return { ...prev, section2SkippedAll: true, templateFeedback: nextFb };
+              });
               setStep(3);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
@@ -399,41 +441,31 @@ export function App() {
         )}
 
         {step === 4 && latestSubmission && (
-          <CompletionScreen
-            submission={latestSubmission}
-            onCopySummary={copySummary}
-            onDownloadJson={() =>
-              downloadJson(
-                latestSubmission,
-                `single-origin-${latestSubmission.instagramHandle || 'client'}.json`,
-              )
-            }
-            onStartOver={handleStartOver}
-          />
+          <CompletionScreen submission={latestSubmission} onStartOver={handleStartOver} />
         )}
       </main>
 
       <footer className="site-footer">
         <div className="site-footer-inner">
-          <span>
-            <a
-              href="https://www.instagram.com/singleoriginmedia.sg/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Single Origin Media (@singleoriginmedia.sg)
-            </a>
-          </span>
+          <a
+            href="https://www.instagram.com/singleoriginmedia.sg/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Single Origin Media (@singleoriginmedia.sg)
+          </a>
 
-          <div className="footer-links">
-            <button
-              type="button"
-              className="icon-text-btn"
-              onClick={() => setManageOpen(true)}
-            >
-              <SlidersHorizontal size={14} /> Manage Embeds
-            </button>
-          </div>
+          {isAdmin && (
+            <div className="footer-links">
+              <button
+                type="button"
+                className="icon-text-btn"
+                onClick={() => setManageOpen(true)}
+              >
+                <SlidersHorizontal size={14} /> Manage Embeds
+              </button>
+            </div>
+          )}
         </div>
       </footer>
 
@@ -444,27 +476,31 @@ export function App() {
         onClose={() => setPreviewTemplate(null)}
       />
 
-      <ManageEmbedsModal
-        open={manageOpen}
-        templates={templates}
-        onClose={() => setManageOpen(false)}
-        onUpdateTemplate={handleUpdateTemplate}
-        onAddTemplate={handleAddTemplate}
-        onDeleteTemplate={handleDeleteTemplate}
-        onResetDefaults={handleResetDefaults}
-        onNotify={notify}
-      />
+      {isAdmin && (
+        <>
+          <ManageEmbedsModal
+            open={manageOpen}
+            templates={templates}
+            onClose={() => setManageOpen(false)}
+            onUpdateTemplate={handleUpdateTemplate}
+            onAddTemplate={handleAddTemplate}
+            onDeleteTemplate={handleDeleteTemplate}
+            onResetDefaults={handleResetDefaults}
+            onNotify={notify}
+          />
 
-      <ResponsesModal
-        open={responsesOpen}
-        submissions={submissions}
-        onClose={() => setResponsesOpen(false)}
-        onClearAll={() => {
-          setSubmissions([]);
-          notify('Cleared saved responses.');
-        }}
-        onNotify={notify}
-      />
+          <ResponsesModal
+            open={responsesOpen}
+            submissions={submissions}
+            onClose={() => setResponsesOpen(false)}
+            onClearAll={() => {
+              setSubmissions([]);
+              notify('Cleared saved responses.');
+            }}
+            onNotify={notify}
+          />
+        </>
+      )}
 
       {toast && (
         <div className="toast" role="status">

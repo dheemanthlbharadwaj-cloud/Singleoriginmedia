@@ -1,10 +1,7 @@
 import {
   Check,
   ExternalLink,
-  Film,
-  Image as ImageIcon,
   Instagram,
-  Layers,
   Maximize2,
   Plus,
 } from 'lucide-react';
@@ -19,20 +16,6 @@ interface TemplateCardProps {
   onPreview: (template: InspirationTemplate) => void;
   showPillarBadge?: boolean;
   onOpenManage?: () => void;
-}
-
-export function formatLabel(template: InspirationTemplate) {
-  if (template.format === 'carousel') {
-    return template.slideCount ? `Carousel · ${template.slideCount} slides` : 'Carousel';
-  }
-  if (template.format === 'reel') return 'Reel / Video';
-  return 'Static Post';
-}
-
-export function FormatIcon({ format }: { format: InspirationTemplate['format'] }) {
-  if (format === 'carousel') return <Layers size={12} />;
-  if (format === 'reel') return <Film size={12} />;
-  return <ImageIcon size={12} />;
 }
 
 export function TemplateCard({
@@ -76,15 +59,12 @@ export function TemplateCard({
           <>
             <img src={template.imageUrl} alt={template.title} loading="lazy" />
             <div className="tpl-media-overlay-top">
-              <span className="tpl-format-pill">
-                <FormatIcon format={template.format} />
-                {formatLabel(template)}
-              </span>
               <button
                 type="button"
                 className="tpl-zoom-btn"
-                title="Preview larger"
+                title="View larger"
                 onClick={() => onPreview(template)}
+                style={{ marginLeft: 'auto' }}
               >
                 <Maximize2 size={14} />
               </button>
@@ -93,10 +73,9 @@ export function TemplateCard({
         ) : (
           <div className="tpl-placeholder">
             <div className="tpl-placeholder-icon">
-              <Instagram size={24} />
+              <Instagram size={22} />
             </div>
-            <div className="tpl-placeholder-title">{template.title}</div>
-            <div className="tpl-placeholder-note">{template.captionPreview}</div>
+            <div className="tpl-placeholder-title">{pillar.label}</div>
             {onOpenManage && (
               <button
                 type="button"
@@ -104,49 +83,22 @@ export function TemplateCard({
                 style={{ marginTop: 4 }}
                 onClick={onOpenManage}
               >
-                <Plus size={13} /> Paste IG Link
+                <Plus size={13} /> Add IG Link
               </button>
             )}
           </div>
         )}
       </div>
 
-      <div className="tpl-body">
-        <div className="tpl-meta-row">
-          {!showPillarBadge && (
-            <span
-              className="pillar-badge"
-              style={{ background: pillar.badgeBg, color: pillar.badgeText }}
-            >
-              {pillar.label}
-            </span>
-          )}
-          {hasLiveEmbed && (
-            <span
-              className="pillar-badge"
-              style={{ background: '#FBF0F2', color: '#9E1B32' }}
-            >
-              <Instagram size={11} /> Live Embed
-            </span>
-          )}
-          {template.vibeTag && !hasLiveEmbed && (
-            <span style={{ fontSize: '0.73rem', fontWeight: 700, color: 'var(--ink-muted)' }}>
-              {template.vibeTag}
-            </span>
-          )}
-        </div>
-
-        <h4 className="tpl-title">{template.title}</h4>
-        <p className="tpl-caption">{template.captionPreview}</p>
-
-        <div className="tpl-footer">
+      <div className="tpl-body" style={{ paddingTop: 10 }}>
+        <div className="tpl-footer" style={{ paddingTop: 0 }}>
           <button
             type="button"
             className={`select-tpl-btn ${selected ? 'selected' : ''}`}
             onClick={() => onToggleSelect(template.id)}
           >
             {selected ? <Check size={16} strokeWidth={2.8} /> : <Plus size={16} strokeWidth={2.4} />}
-            {selected ? 'Selected' : 'Select Template'}
+            {selected ? 'Selected' : 'Select'}
           </button>
 
           {template.instagramUrl && (
