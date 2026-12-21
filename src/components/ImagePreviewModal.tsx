@@ -1,6 +1,7 @@
 import { Check, ExternalLink, Plus, X } from 'lucide-react';
 import { InspirationTemplate } from '../types';
 import { PILLAR_MAP } from '../data/questions';
+import { shouldUseLiveEmbed } from '../data/templates';
 import { InstagramEmbedFrame } from './InstagramEmbedFrame';
 
 interface ImagePreviewModalProps {
@@ -18,6 +19,7 @@ export function ImagePreviewModal({
 }: ImagePreviewModalProps) {
   if (!template) return null;
   const pillar = PILLAR_MAP[template.pillar];
+  const hasLiveEmbed = shouldUseLiveEmbed(template);
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -46,12 +48,12 @@ export function ImagePreviewModal({
             border: '1.5px solid var(--line)',
             marginBottom: 14,
             background: '#fff',
-            height: template.embedShortcode ? 480 : 'auto',
+            height: hasLiveEmbed ? 480 : 'auto',
           }}
         >
-          {template.embedShortcode ? (
+          {hasLiveEmbed ? (
             <InstagramEmbedFrame
-              shortcode={template.embedShortcode}
+              shortcode={template.embedShortcode!}
               embedType={template.embedType}
               creatorHandle={template.creatorHandle}
               title={template.title}

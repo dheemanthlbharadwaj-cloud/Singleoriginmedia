@@ -23,6 +23,18 @@ export function extractInstagramShortcode(input: string): string | null {
   return extractInstagramEmbed(input)?.shortcode ?? null;
 }
 
+/**
+ * Use Instagram's live iframe embed for carousels/posts (so swiping works),
+ * and for reels that don't have a clean cover screenshot.
+ * For reels with a clean screenshot, show the unobstructed image so Instagram's
+ * centered play button doesn't cover the headline text.
+ */
+export function shouldUseLiveEmbed(template: InspirationTemplate): boolean {
+  if (!template.embedShortcode) return false;
+  if (template.embedType === 'reel' && template.imageUrl) return false;
+  return true;
+}
+
 export const INITIAL_TEMPLATES: InspirationTemplate[] = [
   // =========================================================================
   // FROM MY CONTENT (@singleoriginmedia.sg)

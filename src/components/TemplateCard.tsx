@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { InspirationTemplate } from '../types';
 import { PILLAR_MAP } from '../data/questions';
+import { shouldUseLiveEmbed } from '../data/templates';
 import { InstagramEmbedFrame } from './InstagramEmbedFrame';
 
 interface TemplateCardProps {
@@ -28,7 +29,7 @@ export function TemplateCard({
 }: TemplateCardProps) {
   const pillar = PILLAR_MAP[template.pillar];
   const initial = template.creatorHandle.charAt(0).toUpperCase();
-  const hasLiveEmbed = Boolean(template.embedShortcode);
+  const hasLiveEmbed = shouldUseLiveEmbed(template);
 
   return (
     <article className={`tpl-card ${selected ? 'selected' : ''}`}>

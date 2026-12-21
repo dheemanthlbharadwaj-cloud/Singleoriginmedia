@@ -19,6 +19,7 @@ import {
 } from '../data/questions';
 import { ToggleSwitch } from './ToggleSwitch';
 import { InstagramEmbedFrame } from './InstagramEmbedFrame';
+import { shouldUseLiveEmbed } from '../data/templates';
 
 interface Section2BreakdownProps {
   selectedTemplates: InspirationTemplate[];
@@ -120,7 +121,7 @@ export function Section2Breakdown({
   const currentTemplate = selectedTemplates[activeIndex] ?? selectedTemplates[0];
   const currentFeedback = feedbackMap[currentTemplate.id] ?? EMPTY_FEEDBACK;
   const pillar = PILLAR_MAP[currentTemplate.pillar];
-  const hasLiveEmbed = Boolean(currentTemplate.embedShortcode);
+  const hasLiveEmbed = shouldUseLiveEmbed(currentTemplate);
 
   const allLiked = LIKE_OPTIONS.every((o) => currentFeedback.liked.includes(o.id));
   const allDisliked = DISLIKE_OPTIONS.every((o) => currentFeedback.disliked.includes(o.id));
