@@ -241,7 +241,7 @@ export function Section1Selection({
           {selectedIds.length} selected
         </strong>
         <button type="button" className="btn-primary" onClick={onContinue}>
-          {selectedIds.length > 0 ? 'Continue' : 'Skip to Section 3'}
+          Continue
           <ArrowRight size={17} />
         </button>
       </div>

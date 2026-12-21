@@ -666,7 +666,7 @@ a:hover {
 
 .template-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(332px, 1fr));
   gap: 16px;
 }
 
@@ -702,7 +702,7 @@ a:hover {
    ================================ */
 .tpl-card {
   position: relative;
-  flex: 0 0 278px;
+  flex: 0 0 348px;
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
@@ -779,7 +779,7 @@ a:hover {
 
 .tpl-media.is-embed {
   aspect-ratio: auto;
-  height: 480px;
+  height: 500px;
   background: #fff;
 }
 
@@ -1076,10 +1076,10 @@ a:hover {
 
 .breakdown-stage {
   display: grid;
-  grid-template-columns: 112px minmax(0, 320px) 112px;
+  grid-template-columns: 100px minmax(0, 356px) 100px;
   justify-content: center;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   margin-bottom: 24px;
 }
 
@@ -1136,7 +1136,7 @@ a:hover {
 
 .stage-preview-frame.is-embed {
   aspect-ratio: auto;
-  height: 520px;
+  height: 540px;
 }
 
 .stage-preview-frame img {
@@ -1522,21 +1522,17 @@ a:hover {
 }
 
 .sticky-bottom-bar {
-  position: sticky;
-  bottom: 14px;
-  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  padding: 14px 20px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 253, 249, 0.96);
-  backdrop-filter: blur(12px);
+  padding: 16px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
   border: 1.5px solid var(--maroon-border);
-  box-shadow: 0 12px 32px rgba(43, 26, 29, 0.14);
-  margin-top: 24px;
+  box-shadow: var(--shadow-sm);
+  margin-top: 22px;
 }
 
 /* ================================
@@ -1776,7 +1772,7 @@ a:hover {
   }
 
   .tpl-card {
-    flex: 0 0 264px;
+    flex: 0 0 330px;
   }
 
   .sticky-bottom-bar {

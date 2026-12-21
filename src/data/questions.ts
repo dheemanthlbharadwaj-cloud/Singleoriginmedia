@@ -86,8 +86,6 @@ export const AVOID_OPTIONS = [
   { id: 'no_cringe_trends', label: 'Cringey trends (dancing, lip-syncing, skits)' },
   { id: 'no_slang_memes', label: 'Slang, memes, or overly casual humor' },
   { id: 'no_hard_sell', label: 'Hard-selling or pushy promotional tones' },
-  { id: 'no_sensitive_topics', label: 'Specific topics (pricing, politics, competitors, note below)' },
-  { id: 'no_extreme_aesthetic', label: 'Overly corporate or overly raw aesthetics' },
 ];
 
 export const GOAL_OPTIONS = [

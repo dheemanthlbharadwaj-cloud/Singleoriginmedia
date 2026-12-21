@@ -41,19 +41,6 @@ export const INITIAL_TEMPLATES: InspirationTemplate[] = [
   // Live embeds pulled directly from @singleoriginmedia.sg
   // =========================================================================
   {
-    id: 'som-dhmelj',
-    source: 'mine',
-    pillar: 'proof',
-    format: 'carousel',
-    creatorHandle: 'singleoriginmedia.sg',
-    creatorName: 'Single Origin Media',
-    title: 'Rising Zillionaire 2027 Award',
-    captionPreview: '',
-    instagramUrl: 'https://www.instagram.com/p/DhMelj-gF7T/',
-    embedShortcode: 'DhMelj-gF7T',
-    embedType: 'p',
-  },
-  {
     id: 'som-dhjpxk',
     source: 'mine',
     pillar: 'authority',
@@ -306,11 +293,11 @@ export const INITIAL_TEMPLATES: InspirationTemplate[] = [
     creatorHandle: 'benben_daman',
     creatorName: 'Benjamin Ng',
     title: 'Trending Reel by Benjamin Ng',
-    captionPreview: 'A live embedded reel from Benjamin Ng (@benben_daman).',
+    captionPreview: '',
     instagramUrl: 'https://www.instagram.com/reel/Dg9Kg-wuBSo/',
     embedShortcode: 'Dg9Kg-wuBSo',
     embedType: 'reel',
-    vibeTag: 'Live IG Reel',
+    imageUrl: '/images/benben-daman.jpg',
   },
   {
     id: 'ig-shelbstterr',
