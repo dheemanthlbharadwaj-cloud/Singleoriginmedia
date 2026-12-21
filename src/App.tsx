@@ -22,7 +22,7 @@ import { ManageEmbedsModal } from './components/ManageEmbedsModal';
 import { ResponsesModal } from './components/ResponsesModal';
 import { getDatePlusDays } from './utils/summary';
 
-const STORAGE_TEMPLATES = 'som_templates_v4';
+const STORAGE_TEMPLATES = 'som_templates_v5';
 const STORAGE_RESPONSES = 'som_responses_v1';
 const STORAGE_DRAFT = 'som_draft_v2';
 
