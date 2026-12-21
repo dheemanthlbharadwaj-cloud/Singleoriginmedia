@@ -8,6 +8,7 @@ import { InspirationTemplate, Pillar } from '../types';
 import { PILLARS } from '../data/questions';
 import { ToggleSwitch } from './ToggleSwitch';
 import { TemplateCard } from './TemplateCard';
+import { ScrollableTemplateRow } from './ScrollableTemplateRow';
 
 interface Section1SelectionProps {
   templates: InspirationTemplate[];
@@ -114,19 +115,35 @@ export function Section1Selection({
           />
         </div>
 
-        <div className={viewMode === 'scroll' ? 'template-scroll-row' : 'template-grid'}>
-          {myTemplates.map((tpl) => (
-            <TemplateCard
-              key={tpl.id}
-              template={tpl}
-              selected={selectedSet.has(tpl.id)}
-              onToggleSelect={onToggleTemplate}
-              onPreview={onPreview}
-              showPillarBadge
-              onOpenManage={onOpenManage}
-            />
-          ))}
-        </div>
+        {viewMode === 'scroll' ? (
+          <ScrollableTemplateRow itemCount={myTemplates.length}>
+            {myTemplates.map((tpl) => (
+              <TemplateCard
+                key={tpl.id}
+                template={tpl}
+                selected={selectedSet.has(tpl.id)}
+                onToggleSelect={onToggleTemplate}
+                onPreview={onPreview}
+                showPillarBadge
+                onOpenManage={onOpenManage}
+              />
+            ))}
+          </ScrollableTemplateRow>
+        ) : (
+          <div className="template-grid">
+            {myTemplates.map((tpl) => (
+              <TemplateCard
+                key={tpl.id}
+                template={tpl}
+                selected={selectedSet.has(tpl.id)}
+                onToggleSelect={onToggleTemplate}
+                onPreview={onPreview}
+                showPillarBadge
+                onOpenManage={onOpenManage}
+              />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* 3. From Other Content (categorized by pillar) */}
@@ -213,17 +230,31 @@ export function Section1Selection({
                 />
               </div>
 
-              <div className={viewMode === 'scroll' ? 'template-scroll-row' : 'template-grid'}>
-                {items.map((tpl) => (
-                  <TemplateCard
-                    key={tpl.id}
-                    template={tpl}
-                    selected={selectedSet.has(tpl.id)}
-                    onToggleSelect={onToggleTemplate}
-                    onPreview={onPreview}
-                  />
-                ))}
-              </div>
+              {viewMode === 'scroll' ? (
+                <ScrollableTemplateRow itemCount={items.length}>
+                  {items.map((tpl) => (
+                    <TemplateCard
+                      key={tpl.id}
+                      template={tpl}
+                      selected={selectedSet.has(tpl.id)}
+                      onToggleSelect={onToggleTemplate}
+                      onPreview={onPreview}
+                    />
+                  ))}
+                </ScrollableTemplateRow>
+              ) : (
+                <div className="template-grid">
+                  {items.map((tpl) => (
+                    <TemplateCard
+                      key={tpl.id}
+                      template={tpl}
+                      selected={selectedSet.has(tpl.id)}
+                      onToggleSelect={onToggleTemplate}
+                      onPreview={onPreview}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           );
         })}
