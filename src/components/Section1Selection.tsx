@@ -101,56 +101,58 @@ export function Section1Selection({
         </div>
       </section>
 
-      {/* 2. From My Content */}
-      <section className="section-card">
-        <div className="card-header-row">
-          <h2 className="section-heading">
-            <span className="section-num-badge">2</span>
-            Inspiration Templates: From My Content
-          </h2>
-          <ToggleSwitch
-            checked={allMineSelected}
-            onChange={(next) => onSetManyTemplates(myIds, next)}
-            label={`Select All (${selectedMineCount}/${myIds.length})`}
-          />
-        </div>
-
-        {viewMode === 'scroll' ? (
-          <ScrollableTemplateRow itemCount={myTemplates.length}>
-            {myTemplates.map((tpl) => (
-              <TemplateCard
-                key={tpl.id}
-                template={tpl}
-                selected={selectedSet.has(tpl.id)}
-                onToggleSelect={onToggleTemplate}
-                onPreview={onPreview}
-                showPillarBadge
-                onOpenManage={onOpenManage}
-              />
-            ))}
-          </ScrollableTemplateRow>
-        ) : (
-          <div className="template-grid">
-            {myTemplates.map((tpl) => (
-              <TemplateCard
-                key={tpl.id}
-                template={tpl}
-                selected={selectedSet.has(tpl.id)}
-                onToggleSelect={onToggleTemplate}
-                onPreview={onPreview}
-                showPillarBadge
-                onOpenManage={onOpenManage}
-              />
-            ))}
+      {/* 2. From My Content (auto-hidden while archived / empty) */}
+      {myTemplates.length > 0 && (
+        <section className="section-card">
+          <div className="card-header-row">
+            <h2 className="section-heading">
+              <span className="section-num-badge">2</span>
+              Inspiration Templates: From My Content
+            </h2>
+            <ToggleSwitch
+              checked={allMineSelected}
+              onChange={(next) => onSetManyTemplates(myIds, next)}
+              label={`Select All (${selectedMineCount}/${myIds.length})`}
+            />
           </div>
-        )}
-      </section>
 
-      {/* 3. From Other Content (categorized by pillar) */}
+          {viewMode === 'scroll' ? (
+            <ScrollableTemplateRow itemCount={myTemplates.length}>
+              {myTemplates.map((tpl) => (
+                <TemplateCard
+                  key={tpl.id}
+                  template={tpl}
+                  selected={selectedSet.has(tpl.id)}
+                  onToggleSelect={onToggleTemplate}
+                  onPreview={onPreview}
+                  showPillarBadge
+                  onOpenManage={onOpenManage}
+                />
+              ))}
+            </ScrollableTemplateRow>
+          ) : (
+            <div className="template-grid">
+              {myTemplates.map((tpl) => (
+                <TemplateCard
+                  key={tpl.id}
+                  template={tpl}
+                  selected={selectedSet.has(tpl.id)}
+                  onToggleSelect={onToggleTemplate}
+                  onPreview={onPreview}
+                  showPillarBadge
+                  onOpenManage={onOpenManage}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* From Other Content (categorized by pillar) */}
       <section className="section-card">
         <div className="card-header-row">
           <h2 className="section-heading">
-            <span className="section-num-badge">3</span>
+            <span className="section-num-badge">{myTemplates.length > 0 ? '3' : '2'}</span>
             Inspiration Templates: From Other Content
           </h2>
 

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { GOOGLE_SHEET_CSV_URL, GOOGLE_SHEET_URL } from '../config';
 import { INITIAL_TEMPLATES } from '../data/templates';
+import { ARCHIVED_SINGLE_ORIGIN_TEMPLATES } from '../data/archivedSingleOriginTemplates';
 import { PILLAR_MAP, PILLARS } from '../data/questions';
 import {
   SheetResponse,
@@ -54,7 +55,7 @@ export function ResponseDashboard({ onBackToForm, onNotify }: ResponseDashboardP
   // Lookup thumbnail & permalink from template catalog
   const templateLookup = useMemo(() => {
     const map = new Map<string, { imageUrl?: string; instagramUrl?: string }>();
-    for (const t of INITIAL_TEMPLATES) {
+    for (const t of [...INITIAL_TEMPLATES, ...ARCHIVED_SINGLE_ORIGIN_TEMPLATES]) {
       map.set(`${t.title} (@${t.creatorHandle})`.toLowerCase(), {
         imageUrl: t.imageUrl,
         instagramUrl: t.instagramUrl,
